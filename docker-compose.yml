@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  hardhat:
+    build: .
+    ports:
+      - "8545:8545"
+    volumes:
+      - .:/app # Đồng bộ code từ máy ngoài vào container để sửa code tới đâu nhận tới đó
+    # Có thể đổi lệnh này thành npx hardhat test để chạy test thay vì chạy node
+    command: npx hardhat node
